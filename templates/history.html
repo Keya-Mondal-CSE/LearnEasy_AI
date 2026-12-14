@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}History | LearnEasy AI{% endblock %}
+{% block content %}
+<main class="workspace">
+  <div class="page-heading"><div><span class="eyebrow">YOUR ACTIVITY</span><h1>Learning history</h1><p>Recent AI outputs saved during this browser session.</p></div><a class="btn primary" href="{{ url_for('dashboard') }}">Back to workspace</a></div>
+  {% if rows %}
+    <div class="history-list">
+    {% for row in rows %}
+      <article class="history-item"><div class="history-meta"><strong>{{ row["title"] }}</strong><span>{{ row["action"] }} · {{ row["created_at"] }}</span></div><p>{{ row["result"][:450] }}{% if row["result"]|length > 450 %}…{% endif %}</p></article>
+    {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state"><div>🗂️</div><h2>No history yet</h2><p>Use the AI tools in your workspace to create your first learning result.</p></div>
+  {% endif %}
+</main>
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Workspace | LearnEasy AI{% endblock %}
+{% block content %}
+<main class="workspace">
+  <div class="page-heading">
+    <div><span class="eyebrow">LEARNING WORKSPACE</span><h1>Your study desk</h1><p>Upload a PDF, choose your learning preferences and explore the AI tools.</p></div>
+    <a class="btn light" href="{{ url_for('history') }}">View history</a>
+  </div>
+  <section class="panel upload-panel">
+    <div><h2>📎 Upload course material</h2><p>Choose a text-based PDF file (maximum 12 MB).</p></div>
+    <form action="{{ url_for('upload') }}" method="post" enctype="multipart/form-data" class="upload-form">
+      <input type="file" name="pdf_file" accept=".pdf,application/pdf" required>
+      <button class="btn primary" type="submit">Upload PDF</button>
+    </form>
+    {% if filename %}<div class="uploaded">✓ Current document: <strong>{{ filename }}</strong></div>{% else %}<div class="hint">No PDF uploaded yet. Upload a document to enable the AI tools.</div>{% endif %}
+  </section>
+
+  <section class="panel preferences">
+    <h2>⚙️ Learning preferences</h2>
+    <div class="preference-row">
+      <label>Explanation level
+        <select id="level"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select>
+      </label>
+      <label>Output language
+        <select id="language"><option>English</option><option>Bengali</option></select>
+      </label>
+    </div>
+  </section>
+
+  <section class="tool-grid">
+    <article class="tool-card"><div class="tool-icon">✨</div><h3>Simplify content</h3><p>Explain difficult concepts in clear language with examples.</p><button class="btn primary action-btn" data-action="simplify">Simplify my PDF</button></article>
+    <article class="tool-card"><div class="tool-icon">📚</div><h3>Chapter summary</h3><p>Get the important ideas and definitions from your material.</p><button class="btn primary action-btn" data-action="summary">Create summary</button></article>
+    <article class="tool-card"><div class="tool-icon">📝</div><h3>Short exam notes</h3><p>Prepare concise revision notes for quick study.</p><button class="btn primary action-btn" data-action="notes">Generate notes</button></article>
+    <article class="tool-card"><div class="tool-icon">🎯</div><h3>Practice questions</h3><p>Generate short-answer and MCQ practice with answers.</p><button class="btn primary action-btn" data-action="quiz">Generate questions</button></article>
+  </section>
+
+  <section class="panel result-panel" id="resultPanel" hidden>
+    <div class="result-heading"><h2 id="resultTitle">AI result</h2><button class="btn light" id="copyResult">Copy result</button></div>
+    <div id="resultText" class="result-text"></div>
+  </section>
+
+  <section class="panel chat-panel">
+    <h2>💬 Ask your study material</h2>
+    <p>Ask a question about the PDF you uploaded.</p>
+    <div id="chatLog" class="chat-log"><div class="chat-bubble assistant">Hello! Upload a PDF and ask me anything about its content.</div></div>
+    <form id="chatForm" class="chat-form">
+      <input id="question" type="text" placeholder="For example: Explain the main topic in simple words..." required>
+      <button class="btn primary" type="submit">Ask AI</button>
+    </form>
+  </section>
+  <div id="status" class="status" role="status"></div>
+</main>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+{% endblock %}

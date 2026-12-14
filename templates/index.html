@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}LearnEasy AI | Smart Study Assistant{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow">YOUR PERSONAL AI STUDY PARTNER</span>
+    <h1>Understand more.<br><span>Study smarter.</span></h1>
+    <p>Turn difficult course materials into simple explanations, revision notes, summaries and practice questions with AI.</p>
+    <a class="btn primary" href="{{ url_for('dashboard') }}">Open my workspace →</a>
+    <div class="hero-points"><span>✓ PDF learning</span><span>✓ Simple explanations</span><span>✓ AI-powered practice</span></div>
+  </div>
+  <div class="hero-card">
+    <div class="mock-top"><span></span><span></span><span></span><b>LearnEasy AI</b></div>
+    <div class="mock-content">
+      <div class="mock-label">YOUR STUDY MATERIAL</div>
+      <div class="mock-file">📄 Data_Structures_Notes.pdf</div>
+      <div class="mock-label">AI SIMPLIFIED EXPLANATION</div>
+      <div class="mock-line wide"></div><div class="mock-line"></div><div class="mock-line medium"></div>
+      <div class="mock-tip">✨ Complex topics, made easier.</div>
+    </div>
+  </div>
+</section>
+<section class="features">
+  <div class="section-heading"><span class="eyebrow">WHAT YOU CAN DO</span><h2>Everything you need to learn</h2></div>
+  <div class="feature-grid">
+    <article class="feature"><div class="feature-icon">📘</div><h3>Simplify content</h3><p>Understand topics at Beginner, Intermediate or Advanced level.</p></article>
+    <article class="feature"><div class="feature-icon">📝</div><h3>Make revision notes</h3><p>Turn long chapters into short, organized study notes.</p></article>
+    <article class="feature"><div class="feature-icon">🎯</div><h3>Practice questions</h3><p>Generate questions, answers and multiple-choice practice.</p></article>
+    <article class="feature"><div class="feature-icon">💬</div><h3>Ask your PDF</h3><p>Ask questions and get answers grounded in your uploaded material.</p></article>
+  </div>
+</section>
+{% endblock %}
